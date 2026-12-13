@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Посещаемость{% endblock %}
+
+{% block content %}
+<h2>Пропуски{% if class_name %} — класс {{ class_name }}, {{ month_name }} {{ year }}{% endif %}</h2>
+
+<form method="get" class="controls">
+    <select name="class" onchange="this.form.submit()">
+        {% for c in classes %}
+            <option value="{{ c.id }}" {% if c.id == class_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+    <select name="month" onchange="this.form.submit()">
+        {% for m in range(1, 13) %}
+            <option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ month_names[m] }}</option>
+        {% endfor %}
+    </select>
+    <select name="year" onchange="this.form.submit()">
+        {% for y in years %}
+            <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if not classes %}
+    <p class="hint">Сначала создайте класс на странице «Ученики».</p>
+{% elif not table %}
+    <p class="hint">В этом классе пока нет учеников.</p>
+{% endif %}
+
+{% if table %}
+<div class="table-scroll">
+    <table class="attendance-table" id="attendanceTable">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>ФИО</th>
+                {% for d in days %}
+                    <th class="day-head {% if not d.working %}off{% endif %}"
+                        data-date="{{ d.date }}" title="Клик — рабочий/нерабочий день">{{ d.date[8:10] }}</th>
+                {% endfor %}
+                <th>Всего</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in table %}
+            <tr data-id="{{ s.id }}">
+                <td>{{ loop.index }}</td>
+                <td class="student-name">{{ s.full_name }}</td>
+                {% for c in s.cells %}
+                    <td class="{% if not c.working %}off{% endif %}">
+                        {% if c.working %}
+                            <input type="number" min="0" max="{{ default_hours }}" value="{{ c.hours if c.hours else '' }}"
+                                   data-date="{{ c.date }}">
+                        {% endif %}
+                    </td>
+                {% endfor %}
+                <td class="total"><strong>{{ s.total }}</strong></td>
+            </tr>
+            {% endfor %}
+            <tr class="grand-total">
+                <td colspan="2"><strong>ИТОГО:</strong></td>
+                {% for d in days %}<td></td>{% endfor %}
+                <td><strong>{{ grand_total }}</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p class="hint">Часы сохраняются автоматически. Клик по номеру дня в шапке — рабочий/нерабочий день (в нерабочие дни отметки стираются).</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='scripts/attendance.js') }}"></script>
+{% endblock %}

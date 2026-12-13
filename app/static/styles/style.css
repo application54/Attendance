@@ -1,0 +1,213 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #2c3e50;
+    color: #fff;
+    padding: 10px 24px;
+    gap: 8px;
+}
+
+.brand {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+nav a {
+    color: #cfd8dc;
+    text-decoration: none;
+}
+
+nav a:hover { color: #fff; }
+
+main { padding: 24px; }
+
+h2 { margin-top: 0; }
+h3 { margin-top: 0; }
+
+table {
+    background: #fff;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #d0d7de;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th { background: #eef1f4; }
+
+.day-head { cursor: pointer; user-select: none; }
+
+.off { background: #eceff1; color: #b0bec5; }
+
+.attendance-table input[type=number] {
+    width: 44px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.controls select {
+    padding: 6px;
+    font-size: 14px;
+}
+
+.inline-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+}
+
+.inline-form input[type=text],
+.inline-form input[type=password] {
+    padding: 6px 8px;
+    border: 1px solid #ccd3da;
+    border-radius: 4px;
+}
+
+.stack-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 320px;
+}
+
+.stack-form label { font-size: 14px; color: #555; }
+
+.stack-form input {
+    padding: 8px;
+    border: 1px solid #ccd3da;
+    border-radius: 4px;
+}
+
+.btn {
+    padding: 8px 16px;
+    background: #2980b9;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover { background: #1f6391; }
+
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+
+.btn-danger { background: #c0392b; }
+.btn-danger:hover { background: #922b21; }
+
+.flash {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.flash-success { background: #d4efdf; color: #1e8449; }
+.flash-error { background: #fadbd8; color: #922b21; }
+
+.hint { color: #7f8c8d; font-size: 14px; }
+
+.login-box {
+    max-width: 340px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0 12px;
+    border: 1px solid #ccd3da;
+    border-radius: 4px;
+}
+
+.login-box .btn { width: 100%; }
+
+.table-scroll { overflow-x: auto; }
+
+.class-block {
+    background: #fff;
+    border: 1px solid #dde3e9;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.class-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.class-head input[type=text] { font-weight: bold; }
+
+.add-student { margin-top: 12px; }
+
+.admin-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.admin-block {
+    background: #fff;
+    border: 1px solid #dde3e9;
+    border-radius: 8px;
+    padding: 16px;
+    flex: 1 1 420px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.users-table td { text-align: left; }
+.users-table th { text-align: center; }
+
+.summary-table td.student-name,
+.summary-table td:nth-child(2) { text-align: left; }
+
+.students-table td:nth-child(2) { text-align: left; }

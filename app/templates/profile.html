@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<h2>Профиль</h2>
+
+<div class="admin-grid">
+    <div class="admin-block">
+        <h3>Данные</h3>
+        <p><strong>Логин:</strong> {{ current_user.login }}</p>
+        <p><strong>Роль:</strong> {{ 'Администратор' if current_user.role == 'admin' else 'Учитель' }}</p>
+
+        <h3>Сменить имя</h3>
+        <form method="post" action="{{ url_for('user.update_name') }}" class="stack-form">
+            <label>Имя</label>
+            <input type="text" name="name" value="{{ current_user.name }}" required>
+            <button type="submit" class="btn">Сохранить</button>
+        </form>
+    </div>
+
+    <div class="admin-block">
+        <h3>Сменить пароль</h3>
+        <form method="post" action="{{ url_for('user.update_password') }}" class="stack-form">
+            <label>Текущий пароль</label>
+            <input type="password" name="old_password" required>
+            <label>Новый пароль (минимум 8 символов)</label>
+            <input type="password" name="new_password" required minlength="8">
+            <button type="submit" class="btn">Сохранить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

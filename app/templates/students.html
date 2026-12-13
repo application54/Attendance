@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Ученики{% endblock %}
+
+{% block content %}
+<h2>Классы и ученики</h2>
+
+<form method="post" action="{{ url_for('students.classes_add') }}" class="inline-form">
+    <input type="text" name="name" placeholder="Название класса, например 8А" required>
+    <button type="submit" class="btn">Добавить класс</button>
+</form>
+
+{% for c in classes %}
+<div class="class-block">
+    <div class="class-head">
+        <form method="post" action="{{ url_for('students.classes_rename') }}" class="inline-form">
+            <input type="hidden" name="id" value="{{ c.id }}">
+            <input type="text" name="name" value="{{ c.name }}" required>
+            <button type="submit" class="btn btn-sm">Переименовать</button>
+        </form>
+        <form method="post" action="{{ url_for('students.classes_delete') }}" class="inline-form">
+            <input type="hidden" name="id" value="{{ c.id }}">
+            <button type="submit" class="btn btn-sm btn-danger"
+                    onclick="return confirm('Удалить класс {{ c.name }} вместе с учениками и их пропусками?')">Удалить класс</button>
+        </form>
+    </div>
+
+    <table class="students-table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>ФИО</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in c.students %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('students.students_rename') }}" class="inline-form">
+                        <input type="hidden" name="id" value="{{ s.id }}">
+                        <input type="text" name="full_name" value="{{ s.full_name }}" required>
+                        <button type="submit" class="btn btn-sm">Сохранить</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="{{ url_for('students.students_delete') }}" class="inline-form">
+                        <input type="hidden" name="id" value="{{ s.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Удалить ученика {{ s.full_name }}?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="hint">Учеников пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form method="post" action="{{ url_for('students.students_add') }}" class="inline-form add-student">
+        <input type="hidden" name="class_id" value="{{ c.id }}">
+        <input type="text" name="full_name" placeholder="ФИО ученика" required>
+        <button type="submit" class="btn btn-sm">Добавить ученика</button>
+    </form>
+</div>
+{% else %}
+<p class="hint">Классов пока нет — создайте первый выше.</p>
+{% endfor %}
+{% endblock %}
